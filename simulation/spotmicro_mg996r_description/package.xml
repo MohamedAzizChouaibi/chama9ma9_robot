@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>spotmicro_mg996r_description</name>
+  <version>1.1.0</version>
+  <description>SpotMicro v2 refitted for MG996R servos, with optional back mount, RPLIDAR C1 and ALVE-X arm</description>
+  <maintainer email="user@example.com">maintainer</maintainer>
+  <license>See the original SpotMicro v2 design</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

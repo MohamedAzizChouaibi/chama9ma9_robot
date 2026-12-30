@@ -1,0 +1,10 @@
+numpy
+scipy
+shapely
+trimesh
+manifold3d
+mapbox_earcut
+fast_simplification
+matplotlib
+pillow
+mujoco

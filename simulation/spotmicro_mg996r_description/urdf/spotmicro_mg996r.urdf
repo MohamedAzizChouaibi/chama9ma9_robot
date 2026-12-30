@@ -1,0 +1,459 @@
+<?xml version="1.0"?>
+<!-- SpotMicro v2 refitted for 12 x MG996R (180 deg) servos. Units: m, kg, rad. X forward, Y left, Z up. -->
+<robot name="spotmicro_mg996r">
+  <material name="yellow"><color rgba="0.93 0.68 0.15 1"/></material>
+  <material name="dark"><color rgba="0.15 0.15 0.17 1"/></material>
+  <material name="servo"><color rgba="0.1 0.3 0.65 1"/></material>
+  <material name="rubber"><color rgba="0.05 0.05 0.05 1"/></material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00570189 -0.00220472 -0.00587685" rpy="0 0 0"/>
+      <mass value="0.81503"/>
+      <inertia ixx="9.0822e-04" ixy="1.6424e-05" ixz="-4.1033e-05" iyy="3.4317e-03" iyz="-3.8169e-06" izz="3.7957e-03"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/base_frame.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/base_covers.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.009" rpy="0 0 0"/>
+      <geometry><box size="0.1431 0.114 0.076"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13155 0 -0.009" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.114 0.07"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.11255 0 -0.009" rpy="0 0 0"/>
+      <geometry><box size="0.032 0.114 0.068"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_left_hip_roll" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_coxa"/>
+    <origin xyz="0.0718 0.039 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.785" upper="0.785" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="front_left_coxa">
+    <inertial>
+      <origin xyz="0.00343816 0.00444801 -0.0104029" rpy="0 0 0"/>
+      <mass value="0.07984"/>
+      <inertia ixx="2.1308e-05" ixy="1.3468e-06" ixz="-9.9754e-08" iyy="2.3935e-05" iyz="1.2375e-07" izz="1.7622e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/L_coxa.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/L_coxa_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 0.0085 -0.01075" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.036 0.056"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_left_hip_pitch" type="revolute">
+    <parent link="front_left_coxa"/>
+    <child link="front_left_thigh"/>
+    <origin xyz="0 0.0275 -0.01075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.047" upper="2.094" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="front_left_thigh">
+    <inertial>
+      <origin xyz="0.000845743 0.0242225 -0.0243396" rpy="0 0 0"/>
+      <mass value="0.10311"/>
+      <inertia ixx="1.0193e-04" ixy="6.7028e-07" ixz="1.2592e-06" iyy="8.8451e-05" iyz="2.1997e-06" izz="2.4605e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/L_thigh.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/L_thigh_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0015 0.029 -0.0272" rpy="0 0 0"/>
+      <geometry><box size="0.027 0.034 0.0832"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_left_knee" type="revolute">
+    <parent link="front_left_thigh"/>
+    <child link="front_left_shin"/>
+    <origin xyz="0.011056 0.029 -0.085936" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.27" upper="0.35" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="front_left_shin">
+    <inertial>
+      <origin xyz="-0.000575421 -0.000289194 -0.0179425" rpy="0 0 0"/>
+      <mass value="0.07746"/>
+      <inertia ixx="5.7759e-05" ixy="4.1439e-07" ixz="2.1116e-06" iyy="5.2808e-05" iyz="3.8446e-07" izz="1.2256e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/L_shin.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/L_shin_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0025 0.004 -0.008" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.033 0.05"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.006 0 -0.0544" rpy="0 0 0"/>
+      <geometry><box size="0.014 0.018 0.048"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_left_ankle" type="fixed">
+    <parent link="front_left_shin"/>
+    <child link="front_left_foot"/>
+    <origin xyz="0 0 -0.0932" rpy="0 0 0"/>
+  </joint>
+  <link name="front_left_foot">
+    <inertial>
+      <origin xyz="-0.00278195 2.31711e-07 -0.00764001" rpy="0 0 0"/>
+      <mass value="0.00536"/>
+      <inertia ixx="2.7344e-07" ixy="4.9004e-13" ixz="1.0659e-07" iyy="5.8378e-07" iyz="1.5707e-12" izz="5.2731e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.0932" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/L_foot.stl"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.0192" length="0.02"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_hip_roll" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_left_coxa"/>
+    <origin xyz="-0.0758 0.039 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.785" upper="0.785" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="rear_left_coxa">
+    <inertial>
+      <origin xyz="0.00343816 0.00444801 -0.0104029" rpy="0 0 0"/>
+      <mass value="0.07984"/>
+      <inertia ixx="2.1308e-05" ixy="1.3468e-06" ixz="-9.9754e-08" iyy="2.3935e-05" iyz="1.2375e-07" izz="1.7622e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/L_coxa.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/L_coxa_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 0.0085 -0.01075" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.036 0.056"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_hip_pitch" type="revolute">
+    <parent link="rear_left_coxa"/>
+    <child link="rear_left_thigh"/>
+    <origin xyz="0 0.0275 -0.01075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.047" upper="2.094" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="rear_left_thigh">
+    <inertial>
+      <origin xyz="0.000845743 0.0242225 -0.0243396" rpy="0 0 0"/>
+      <mass value="0.10311"/>
+      <inertia ixx="1.0193e-04" ixy="6.7028e-07" ixz="1.2592e-06" iyy="8.8451e-05" iyz="2.1997e-06" izz="2.4605e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/L_thigh.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/L_thigh_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0015 0.029 -0.0272" rpy="0 0 0"/>
+      <geometry><box size="0.027 0.034 0.0832"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_knee" type="revolute">
+    <parent link="rear_left_thigh"/>
+    <child link="rear_left_shin"/>
+    <origin xyz="0.011056 0.029 -0.085936" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.27" upper="0.35" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="rear_left_shin">
+    <inertial>
+      <origin xyz="-0.000575421 -0.000289194 -0.0179425" rpy="0 0 0"/>
+      <mass value="0.07746"/>
+      <inertia ixx="5.7759e-05" ixy="4.1439e-07" ixz="2.1116e-06" iyy="5.2808e-05" iyz="3.8446e-07" izz="1.2256e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/L_shin.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/L_shin_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0025 0.004 -0.008" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.033 0.05"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.006 0 -0.0544" rpy="0 0 0"/>
+      <geometry><box size="0.014 0.018 0.048"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_ankle" type="fixed">
+    <parent link="rear_left_shin"/>
+    <child link="rear_left_foot"/>
+    <origin xyz="0 0 -0.0932" rpy="0 0 0"/>
+  </joint>
+  <link name="rear_left_foot">
+    <inertial>
+      <origin xyz="-0.00278195 2.31711e-07 -0.00764001" rpy="0 0 0"/>
+      <mass value="0.00536"/>
+      <inertia ixx="2.7344e-07" ixy="4.9004e-13" ixz="1.0659e-07" iyy="5.8378e-07" iyz="1.5707e-12" izz="5.2731e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.0932" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/L_foot.stl"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.0192" length="0.02"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_right_hip_roll" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_right_coxa"/>
+    <origin xyz="0.0718 -0.039 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.785" upper="0.785" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="front_right_coxa">
+    <inertial>
+      <origin xyz="0.00343816 -0.00444801 -0.0104029" rpy="0 0 0"/>
+      <mass value="0.07984"/>
+      <inertia ixx="2.1308e-05" ixy="-1.3468e-06" ixz="-9.9754e-08" iyy="2.3935e-05" iyz="-1.2375e-07" izz="1.7622e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/R_coxa.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/R_coxa_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 -0.0085 -0.01075" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.036 0.056"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_right_hip_pitch" type="revolute">
+    <parent link="front_right_coxa"/>
+    <child link="front_right_thigh"/>
+    <origin xyz="0 -0.0275 -0.01075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.047" upper="2.094" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="front_right_thigh">
+    <inertial>
+      <origin xyz="0.000845743 -0.0242225 -0.0243396" rpy="0 0 0"/>
+      <mass value="0.10311"/>
+      <inertia ixx="1.0193e-04" ixy="-6.7028e-07" ixz="1.2592e-06" iyy="8.8451e-05" iyz="-2.1997e-06" izz="2.4605e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/R_thigh.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/R_thigh_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0015 -0.029 -0.0272" rpy="0 0 0"/>
+      <geometry><box size="0.027 0.034 0.0832"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_right_knee" type="revolute">
+    <parent link="front_right_thigh"/>
+    <child link="front_right_shin"/>
+    <origin xyz="0.011056 -0.029 -0.085936" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.27" upper="0.35" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="front_right_shin">
+    <inertial>
+      <origin xyz="-0.000575421 0.000289194 -0.0179425" rpy="0 0 0"/>
+      <mass value="0.07746"/>
+      <inertia ixx="5.7759e-05" ixy="-4.1439e-07" ixz="2.1116e-06" iyy="5.2808e-05" iyz="-3.8446e-07" izz="1.2256e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/R_shin.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/R_shin_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0025 -0.004 -0.008" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.033 0.05"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.006 0 -0.0544" rpy="0 0 0"/>
+      <geometry><box size="0.014 0.018 0.048"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_right_ankle" type="fixed">
+    <parent link="front_right_shin"/>
+    <child link="front_right_foot"/>
+    <origin xyz="0 0 -0.0932" rpy="0 0 0"/>
+  </joint>
+  <link name="front_right_foot">
+    <inertial>
+      <origin xyz="-0.00278195 -2.31711e-07 -0.00764001" rpy="0 0 0"/>
+      <mass value="0.00536"/>
+      <inertia ixx="2.7344e-07" ixy="-4.9004e-13" ixz="1.0659e-07" iyy="5.8378e-07" iyz="-1.5707e-12" izz="5.2731e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.0932" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/R_foot.stl"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.0192" length="0.02"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_hip_roll" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_right_coxa"/>
+    <origin xyz="-0.0758 -0.039 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.785" upper="0.785" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="rear_right_coxa">
+    <inertial>
+      <origin xyz="0.00343816 -0.00444801 -0.0104029" rpy="0 0 0"/>
+      <mass value="0.07984"/>
+      <inertia ixx="2.1308e-05" ixy="-1.3468e-06" ixz="-9.9754e-08" iyy="2.3935e-05" iyz="-1.2375e-07" izz="1.7622e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/R_coxa.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/R_coxa_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.002 -0.0085 -0.01075" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.036 0.056"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_hip_pitch" type="revolute">
+    <parent link="rear_right_coxa"/>
+    <child link="rear_right_thigh"/>
+    <origin xyz="0 -0.0275 -0.01075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.047" upper="2.094" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="rear_right_thigh">
+    <inertial>
+      <origin xyz="0.000845743 -0.0242225 -0.0243396" rpy="0 0 0"/>
+      <mass value="0.10311"/>
+      <inertia ixx="1.0193e-04" ixy="-6.7028e-07" ixz="1.2592e-06" iyy="8.8451e-05" iyz="-2.1997e-06" izz="2.4605e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/R_thigh.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/R_thigh_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0015 -0.029 -0.0272" rpy="0 0 0"/>
+      <geometry><box size="0.027 0.034 0.0832"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_knee" type="revolute">
+    <parent link="rear_right_thigh"/>
+    <child link="rear_right_shin"/>
+    <origin xyz="0.011056 -0.029 -0.085936" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.27" upper="0.35" effort="1.08" velocity="6.16"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <link name="rear_right_shin">
+    <inertial>
+      <origin xyz="-0.000575421 0.000289194 -0.0179425" rpy="0 0 0"/>
+      <mass value="0.07746"/>
+      <inertia ixx="5.7759e-05" ixy="-4.1439e-07" ixz="2.1116e-06" iyy="5.2808e-05" iyz="-3.8446e-07" izz="1.2256e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/R_shin.stl"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="../meshes/R_shin_servo.stl"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0025 -0.004 -0.008" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.033 0.05"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.006 0 -0.0544" rpy="0 0 0"/>
+      <geometry><box size="0.014 0.018 0.048"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_ankle" type="fixed">
+    <parent link="rear_right_shin"/>
+    <child link="rear_right_foot"/>
+    <origin xyz="0 0 -0.0932" rpy="0 0 0"/>
+  </joint>
+  <link name="rear_right_foot">
+    <inertial>
+      <origin xyz="-0.00278195 -2.31711e-07 -0.00764001" rpy="0 0 0"/>
+      <mass value="0.00536"/>
+      <inertia ixx="2.7344e-07" ixy="-4.9004e-13" ixz="1.0659e-07" iyy="5.8378e-07" iyz="-1.5707e-12" izz="5.2731e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.0932" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/R_foot.stl"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.0192" length="0.02"/></geometry>
+    </collision>
+  </link>
+</robot>

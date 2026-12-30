@@ -1,0 +1,9 @@
+old_alone     12 of 12 robots walked; shown: seed 111, 52 mm/s
+new_alone     12 of 12 robots walked; shown: seed 100, 127 mm/s
+new_lidar     12 of 12 robots walked; shown: seed 110, 127 mm/s
+new_arm       12 of 12 robots walked; shown: seed 108, 125 mm/s
+new_both      12 of 12 robots walked; shown: seed 106, 121 mm/s
+arm_weak_old   2 of 12 robots walked; shown: seed 109, fell or sank after 4.0 s
+arm_weak_new  12 of 12 robots walked; shown: seed 110, 114 mm/s
+air_ok        legs in the air, worst joint swing 0.1 deg
+air_buzz      legs in the air, worst joint swing 25.4 deg
